@@ -1,0 +1,74 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.add-form {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.add-form input {
+    padding: 10px;
+    width: 300px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.add-form button {
+    padding: 10px 15px;
+    border: none;
+    background: #007bff;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.board {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.column {
+    background: white;
+    padding: 15px;
+    width: 280px;
+    border-radius: 10px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+.column h2 {
+    text-align: center;
+}
+
+.task {
+    background: #eee;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task.progress {
+    background: #ffeeba;
+}
+
+.task.completed {
+    background: #c3e6cb;
+    text-decoration: line-through;
+}
+
+.actions a {
+    margin-left: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask To-Do App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>📝 Flask To-Do List</h1>
+
+<form action="/add" method="post" class="add-form">
+    <input type="text" name="title" placeholder="Enter new task..." required>
+    <button type="submit">Add Task</button>
+</form>
+
+<div class="board">
+
+    <!-- Pending -->
+    <div class="column">
+        <h2>Pending</h2>
+        {% for task in pending %}
+        <div class="task">
+            {{ task.title }}
+            <div class="actions">
+                <a href="/update/{{ task.id }}/progress">▶</a>
+                <a href="/delete/{{ task.id }}">✖</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- In Progress -->
+    <div class="column">
+        <h2>In Progress</h2>
+        {% for task in progress %}
+        <div class="task progress">
+            {{ task.title }}
+            <div class="actions">
+                <a href="/update/{{ task.id }}/completed">✔</a>
+                <a href="/delete/{{ task.id }}">✖</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Completed -->
+    <div class="column">
+        <h2>Completed</h2>
+        {% for task in completed %}
+        <div class="task completed">
+            {{ task.title }}
+            <a href="/delete/{{ task.id }}">🗑</a>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>
